@@ -13,5 +13,7 @@ export function metaFor(pathname) {
 }
 
 export function canonicalFor(pathname) {
-  return pathname.replace(/\/$/, '') || '/'
+  const base = typeof process !== 'undefined' && process.env?.SICRETY_PAGES === '1' ? '/sicrety-club/' : (import.meta.env?.BASE_URL || '/')
+  const route = pathname.replace(/\/$/, '') || '/'
+  return base === '/' ? route : base.replace(/\/$/, '') + route
 }

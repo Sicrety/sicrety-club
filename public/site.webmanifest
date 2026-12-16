@@ -2,19 +2,19 @@
   "name": "SICRETY CLUB",
   "short_name": "CLUB",
   "description": "Private membership preview.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fcf9fb",
   "theme_color": "#fb025a",
   "icons": [
     {
-      "src": "/club-icon-192.png",
+      "src": "club-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/club-icon.png",
+      "src": "club-icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }

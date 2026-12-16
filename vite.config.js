@@ -21,6 +21,7 @@ function publishAsset(name) {
 for (const name of ['club-icon.png','sicrety-logo.webp','sicrety-logo-dark.webp','sicrety-mark.webp','sicrety-favicon.png','usdx.webp','sicrety-pink-hero.webp','robots.txt','site.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','llms.txt']) {
   publishAsset(name)
 }
+for (const name of ['club-favicon-32.png','club-favicon-64.png','club-favicon.ico','club-apple-touch.png','club-icon-192.png']) { if (existsSync(resolve('public',name))) publishAsset(name) }
 mkdirSync(resolve(publicDir,'club-media'),{recursive:true}); for(const name of ['hero.webp','women.webp','men.webp','trans.webp','nonbinary.webp','couples.webp','all.webp','access.webp']) publishAsset('club-media/'+name)
 // Remove only unapproved files, never the complete live asset directory.
 function prune(dir, prefix='') {
@@ -33,4 +34,16 @@ function prune(dir, prefix='') {
   }
 }
 prune(publicDir)
-export default defineConfig({ plugins: [catalogPlugin(), autoPlugin(), react()], publicDir, server: { host: '127.0.0.1', fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/public/**'] } } })
+const pagesBase = process.env.SICRETY_PAGES === '1' ? '/sicrety-club/' : '/'
+// Rewrite runtime references to approved public assets for the project site.
+function pagesPublicPaths() {
+  return { name: 'sicrety-pages-public-paths', enforce: 'pre', transform(code, id) {
+    if (pagesBase === '/' || !id.replaceAll('\\', '/').includes('/src/') || !/\.[jm]sx?$/.test(id) || id.includes('/i18n/')) return null
+    let next = code
+    for (const name of approved) {
+      for (const quote of ['"', "'", '`']) next = next.split(quote + '/' + name + quote).join(quote + pagesBase + name + quote)
+    }
+    return next === code ? null : next
+  }}
+}
+export default defineConfig({ base: pagesBase, plugins: [pagesPublicPaths(), catalogPlugin(), autoPlugin(), react()], publicDir, server: { host: '127.0.0.1', fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/public/**'] } } })
