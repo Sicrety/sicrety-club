@@ -1,0 +1,18 @@
+/* V096B: compact Home-only sale strip; full sale page remains unchanged. */
+.sicrety-pink .pink-home>.sicy-home-sale-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 14px;margin:0 0 12px;border-radius:12px;}
+.sicy-home-sale-strip .sicy-home-sale-brand{flex:1 1 190px;gap:8px;}
+.sicy-home-sale-strip .sicy-home-sale-brand img{width:32px;height:32px;}
+.sicy-home-sale-strip .sicy-home-sale-brand h2{font-size:16px;margin:1px 0 0;}
+.sicy-home-sale-strip .sicy-home-sale-facts{flex:1 1 auto;gap:6px 14px;padding:0;border:0;}
+.sicy-home-sale-strip .sicy-home-sale-facts strong{font-size:12px;margin-top:1px;}
+.sicy-home-sale-strip .sicy-home-sale-payments{display:flex;align-items:center;gap:6px;}
+.sicy-home-sale-strip .sicy-home-sale-marks{margin:0;}
+.sicy-home-sale-strip .sicy-home-sale-marks .sale-payment-mark{width:19px;height:19px;}
+.sicy-home-sale-strip .sicy-home-sale-action{flex-direction:row;gap:8px;flex-wrap:wrap;}
+.sicy-home-sale-strip .sicy-home-sale-action a{padding:7px 10px;}
+.sicy-home-sale-strip .genesis-sale-progress.is-compact{flex:1 0 100%;padding-top:5px;border-top:1px solid var(--sct-dark-1,#efdce5);}
+.sicy-home-sale-strip .genesis-progress-heading{margin:0 0 3px;font-size:10px;}
+.sicy-home-sale-strip .genesis-progress-heading span{font-size:10px;}
+.sicy-home-sale-strip .genesis-sale-progress progress{height:4px;}
+.sicy-home-sale-strip .genesis-progress-stats,.sicy-home-sale-strip .genesis-progress-note{display:none;}
+@media(max-width:600px){.sicrety-pink .pink-home>.sicy-home-sale-strip{gap:7px 10px;padding:9px 10px;}.sicy-home-sale-strip .sicy-home-sale-brand{flex-basis:100%;}.sicy-home-sale-strip .sicy-home-sale-facts{flex-basis:100%;}.sicy-home-sale-strip .sicy-home-sale-payments{flex-wrap:wrap;}.sicy-home-sale-strip .sicy-home-sale-action{margin-left:auto;}}

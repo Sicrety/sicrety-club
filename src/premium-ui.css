@@ -1,0 +1,154 @@
+/* V100 — shared visual surfaces; transaction and application logic unchanged. */
+html .sicrety-pink{--premium-canvas:#faf7fb;--premium-card:#fff;--premium-field:#f4eff5;--premium-line:#e9e0e9;--premium-muted:#756979;--premium-shadow:0 8px 32px #35133209;--sct-dark-1:var(--premium-line);--sct-dark-2:var(--premium-card)}
+html[data-sicrety-theme="dark"] .sicrety-pink{--premium-canvas:#100c13;--premium-card:#1b1620;--premium-field:#28212f;--premium-line:#382e40;--premium-muted:#bdb0c4;--premium-shadow:0 12px 36px #0003;--sct-dark-1:var(--premium-line);--sct-dark-2:var(--premium-card)}
+html:not([data-sicrety-theme="dark"]) .sicrety-pink .pink-main{background:radial-gradient(ellipse at 58% 0%,#fce7f1 0%,transparent 48%),var(--premium-canvas)!important}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-main{background:radial-gradient(ellipse at 58% 0%,#2a1224 0%,transparent 48%),var(--premium-canvas)!important}
+html[data-sicrety-theme="dark"] .sicrety-pink :is(.pink-header,.pink-sidebar){background:var(--premium-canvas)!important}
+html .sicrety-pink .pink-header{box-shadow:0 1px 0 var(--premium-line);gap:12px}
+html .sicrety-pink .pink-header :is(.pink-header-search,.pink-header-code,.premium-settings-trigger){border:0;background:transparent;box-shadow:none;border-radius:9px;color:inherit;min-height:40px;transition:background .15s,color .15s}
+html .sicrety-pink .pink-header .pink-header-search{background:var(--premium-field);padding-inline:12px}
+html .sicrety-pink .pink-header :is(.pink-header-search,.pink-header-code,.premium-settings-trigger):hover{background:var(--premium-field);color:#FB025A}
+html .sicrety-pink .pink-header .pink-header-actions{gap:8px}
+.premium-settings{position:relative;flex:none;display:flex;align-items:center}
+.premium-settings-trigger{width:40px;height:40px;display:grid;place-items:center;padding:0;cursor:pointer}
+.premium-settings-panel{position:absolute;inset-inline-end:0;inset-block-start:calc(100% + 14px);width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto;background:var(--premium-card);border:1px solid var(--premium-line);border-radius:18px;box-shadow:0 16px 48px #0002;padding:20px;z-index:120;text-align:start}
+.premium-settings-panel h2{font-size:17px;margin:0 0 12px;font-weight:750;letter-spacing:-.02em}
+.premium-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-size:13px;font-weight:600}
+.premium-setting-select{display:flex;align-items:center;gap:6px;background:var(--premium-field);border-radius:10px;padding-inline:10px;min-width:0;max-width:60%;position:relative}
+.premium-setting-select select{appearance:none;border:0;background:transparent;color:inherit;padding:10px 16px 10px 0;min-width:0;width:100%;cursor:pointer;font-size:12px}
+.premium-setting-select>svg{width:13px;height:13px;position:absolute;inset-inline-end:8px;pointer-events:none}
+.premium-theme-switch{display:flex;gap:2px;background:var(--premium-field);padding:3px;border-radius:99px}
+.premium-theme-switch button{border:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:transparent;padding:0;color:var(--premium-muted);cursor:pointer}
+.premium-theme-switch button[aria-pressed=true]{background:var(--premium-card);box-shadow:0 1px 6px #0002;color:#FB025A}
+.premium-theme-switch svg{width:16px;height:16px}
+.premium-settings-panel p{font-size:11px;color:var(--premium-muted);line-height:1.6;margin:12px 0 0}
+@media(min-width:1650px){html .sicrety-pink .pink-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}html .sicrety-pink .pink-header-actions{justify-self:end;margin:0}html .sicrety-pink .pink-header .pink-institution{justify-self:center}}
+@media(max-width:600px){.premium-settings-panel{position:fixed;inset-inline:12px;inset-block-start:72px;width:auto}.premium-settings-trigger{width:34px}html .sicrety-pink .pink-header .pink-header-actions{gap:4px}}
+/* Shared card borders and layered surfaces. Scoped to actual application panels. */
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.product-panel,.product-context,.platform-product-shell.shell,.sicrety-swap-panel,.pink-home .swap,.pink-home .stats,.cards .card,.preview-info-grid article,.sd-hero,.sd-stats article,.sd-info article,.sd-character,.clean-panel,.clean-feature-grid article,.clean-pass-grid article,.club-pricing,.club-price-card,.club-price-genesis,.ce-shell,.ce-content,.ce-stats div,.ce-grid article,.ce-details>div,.sicy-sale-hero,.sicy-sale-section,.sicy-sale-grid article,.sicy-sale-steps article,.sicy-sale-banner,.sicy-home-sale,.sicy-sale-estimate,.genesis-membership,.genesis-membership-tier,.genesis-vrf-summary,.genesis-vrf-program,.genesis-vrf-estimate,.genesis-choice-panel,.genesis-home-choice,.genesis-wallet-rule,.sicrety-factory-card,.sicrety-factory-registry,.sicrety-liquidity-position-card,.sicrety-fx-product__metrics article,.sicrety-fx-product__operations article,.rgm-hero,.rgm-stats article,.rgm-market,.rgm-detail,.rgm-empty,.sm-preview-hero,.sm-preview-panel,.rad-panel,.rad-pool-banner,.rad-pro-main,.rad-pro-operation,.rad-pro-metrics article,.vrf-history-panel,.rlp-vrf-card,.sp-draw-feature,.platform-v2-window,.platform-v2-grid>a){border-width:1px!important;border-color:var(--premium-line)!important;box-shadow:var(--premium-shadow)}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.platform-product-shell.shell,.club-pricing,.ce-content){border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.product-panel,.product-context,.sicrety-swap-panel,.pink-home .swap,.sm-preview-panel,.sicrety-factory-card,.sicrety-liquidity-position-card){background:var(--premium-card)!important;border-radius:20px!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.sicrety-swap-field,.sicrety-token-menu,.sicrety-slippage-popover,.swap-box){border-width:1px!important;border-color:var(--premium-line)!important;background:var(--premium-field)!important;box-shadow:none}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-token-button{border:0!important;background:transparent!important;box-shadow:none!important;padding-inline:0;min-width:0}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-direction button{background:transparent!important;border:0!important;color:#FB025A!important;box-shadow:none}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel{width:100%;max-width:480px!important;margin-inline:auto;padding:20px!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-field{border-radius:16px;padding:14px}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-settings .sicrety-slippage-control>button{border:0!important;background:var(--premium-field)!important;border-radius:10px;color:inherit}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-action:disabled{background:var(--premium-field)!important;color:var(--premium-muted)!important;border:0!important;cursor:not-allowed;opacity:1}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-module-heading{border-color:var(--premium-line);margin-bottom:24px}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.sicy-sale-banner,.sicy-home-sale){border-inline-start-color:#FB025A!important}
+html .sicrety-pink .sicrety-global-footer{border-color:var(--premium-line);box-shadow:none}
+@media(max-width:480px){html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel{padding:14px!important}html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-field{padding:10px}}
+@media(prefers-reduced-motion:reduce){.premium-settings-trigger,.premium-theme-switch button{transition:none}}
+
+/* Club workspace and community retain their existing layout and actions. */
+html[data-sicrety-theme] .sicrety-pink .pink-main .m98{--line:var(--premium-line)}
+html[data-sicrety-theme] .sicrety-pink .pink-main .m98 :is(.cp98 article,.cp98 form,.m98-post,.m98-person,.m98-main,.m98-composer,.m98 button,.m98 input,.m98 textarea,.m98 select){border-width:1px}
+html[data-sicrety-theme] .sicrety-pink .pink-main .cp98 :is(article,form){border-color:var(--premium-line);border-radius:16px;box-shadow:var(--premium-shadow)}
+html[data-sicrety-theme] .sicrety-pink .pink-main .cp98 :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--premium-field);border-color:var(--premium-line);border-radius:10px}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.club-premium-hero,.club-premium-card,.sicrety-community-card){border-width:1px!important;border-color:var(--premium-line)!important;box-shadow:var(--premium-shadow)}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-community-card:hover{border-color:#FB025A!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-token-menu{background:var(--premium-card)!important;box-shadow:0 12px 40px #0002!important}
+
+/* V100A — home portrait framing and route focus. */
+.sicrety-pink .pink-main #main-content:focus{outline:none}
+
+
+
+
+/* V100B — visible header theme toggle + softer home hero integration */
+.sicrety-pink .pink-header .sicrety-theme-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;border-radius:14px;border:1px solid var(--premium-line)!important;background:var(--premium-muted-surface,#fff)!important;color:var(--premium-text)!important;box-shadow:0 10px 24px rgba(22,18,27,.07)!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+.sicrety-pink .pink-header .sicrety-theme-toggle:hover{transform:translateY(-1px);background:var(--premium-card)!important;box-shadow:0 14px 28px rgba(22,18,27,.10)!important;color:var(--premium-accent)!important}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .sicrety-theme-toggle{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.08)!important;color:#ff79ab!important;box-shadow:0 12px 28px rgba(0,0,0,.28)!important}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .sicrety-theme-toggle:hover{background:rgba(255,255,255,.08)!important;color:#ff8fba!important}
+
+
+/* V100D — shared surface hierarchy and compact trading workspace */
+html .sicrety-pink{--sct-header-height:72px;--premium-line:#e8e1e9;--premium-field:#f1edf3;--premium-muted:#665d6b}
+html[data-sicrety-theme="dark"] .sicrety-pink{--premium-line:#342b39;--premium-field:#27212e;--premium-muted:#c5bacb}
+html .sicrety-pink .pink-header{height:var(--sct-header-height);border-bottom:2px solid var(--premium-line);box-shadow:0 3px 12px #160c1908}
+html .sicrety-pink .pink-sidebar{top:var(--sct-header-height);height:calc(100dvh - var(--sct-header-height));min-height:0;max-height:calc(100dvh - var(--sct-header-height))}
+html .sicrety-pink .pink-main{min-height:calc(100dvh - var(--sct-header-height))}
+html .sicrety-pink .premium-settings-panel{max-height:calc(100dvh - var(--sct-header-height) - 24px)}
+html .sicrety-pink .pink-header .sicrety-theme-toggle{border:0!important;box-shadow:none!important;background:transparent!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.platform-product-shell.shell,.product-context){border:0!important;box-shadow:none!important;background:transparent!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.cards .card,.preview-info-grid article,.sd-stats article,.sd-info article,.clean-feature-grid article,.clean-pass-grid article,.ce-stats div,.ce-grid article,.sicy-sale-grid article,.sicy-sale-steps article,.rgm-stats article,.rad-pro-metrics article,.sicrety-fx-product__metrics article,.sicrety-community-card){border:1px solid transparent!important;background:var(--premium-card)!important;box-shadow:var(--premium-shadow);border-radius:16px}
+html[data-sicrety-theme] .sicrety-pink .pink-main :is(.cards .card,.sicrety-community-card):hover{border-color:var(--premium-line)!important;box-shadow:0 8px 24px #fb025a0e}
+html[data-sicrety-theme] .sicrety-pink .pink-main .pink-home .swap{padding:16px!important;justify-content:flex-start;border:0!important;box-shadow:var(--premium-shadow);background:var(--premium-card)!important;min-width:0}
+html[data-sicrety-theme] .sicrety-pink .pink-main .pink-home .swap .tabs{background:var(--premium-field);border:0;box-shadow:none;margin:0 0 14px;padding:4px;border-radius:12px}
+html[data-sicrety-theme] .sicrety-pink .pink-main .pink-home .swap .sicrety-swap-panel{max-width:none!important;width:100%;margin:0!important;padding:4px 2px 0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel--platform{border:1px solid var(--premium-line)!important;box-shadow:var(--premium-shadow);padding:20px!important;max-width:480px!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-toolbar{margin:0 0 16px!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-field{background:var(--premium-field)!important;border:1px solid transparent!important;border-radius:16px!important;margin:0!important;padding:13px 14px!important;box-shadow:none!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-field:focus-within{border-color:#fb025a88!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-direction{height:30px!important;margin:0!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-direction button{width:30px!important;height:30px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#FB025A!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-settings{margin:14px 0 8px!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-disclaimer{margin:10px 0 0!important;font-size:11px;line-height:1.5;color:var(--premium-muted)!important}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel :is(.sicrety-swap-field-label small,.sicrety-swap-field-label label,.sicrety-swap-amount small){color:var(--premium-muted)!important;font-size:11px}
+html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-swap-action:disabled{min-height:44px;background:var(--premium-field)!important;color:var(--premium-muted)!important}
+html .sicrety-pink :is(button,a,input,select,textarea):focus-visible{outline:2px solid #fb025a;outline-offset:3px}
+@media(max-width:1350px){html .sicrety-pink .pink-sidebar.is-open{top:var(--sct-header-height);height:calc(100dvh - var(--sct-header-height));max-height:calc(100dvh - var(--sct-header-height))}}
+@media(max-width:600px){html .sicrety-pink{--sct-header-height:66px}html .sicrety-pink .premium-settings-panel{inset-block-start:calc(var(--sct-header-height) + 8px)}html[data-sicrety-theme] .sicrety-pink .pink-main .pink-home .swap{padding:12px!important}html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel--platform{padding:14px!important}}
+
+/* V100F — independent Club entrance */
+html .sicrety-pink .pink-header .pink-club-entry{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #fb025a26;background:#fb025a09;color:#b90043;text-decoration:none;font:750 11px/1 Montserrat,Inter,sans-serif;letter-spacing:.045em;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry{color:#ff80af;background:#fb025a15;border-color:#fb025a35}
+html .sicrety-pink .pink-header .pink-club-entry:hover,html .sicrety-pink .pink-header .pink-club-entry[aria-current="page"]{background:#fb025a;color:#fff;border-color:#fb025a}
+html .sicrety-pink .pink-header .pink-club-entry svg{flex:none}
+@media(min-width:1351px) and (max-width:1749px){html .sicrety-pink .pink-header .pink-institution{gap:9px}html .sicrety-pink .pink-header .pink-header-search kbd{display:none}}
+@media(max-width:600px){html .sicrety-pink .pink-header .pink-club-entry{width:34px;min-height:34px;padding:0}html .sicrety-pink .pink-header .pink-club-entry span{display:none}}
+
+/* Club identity, independent of network token logos */
+.pink-club-brand{display:inline-flex;align-items:center;gap:8px;color:inherit;font:750 13px/1 Montserrat,Inter,sans-serif;white-space:nowrap;text-decoration:none}.pink-club-brand b{color:#FB025A}.pink-club-brand .pink-club-mark{width:30px!important;height:42px!important;object-fit:contain;flex:none}.pink-club-entry .pink-club-mark{width:19px;height:27px;object-fit:contain;flex:none}.sgf-brand .pink-club-brand{margin-bottom:8px}.sgf-brand .pink-club-mark{max-width:30px}.pink-club-entry:hover .pink-club-mark{filter:drop-shadow(0 1px 2px #51002166)}
+@media(max-width:600px){.pink-header .pink-club-brand{gap:4px;font-size:10px}.pink-header .pink-club-brand .pink-club-mark{width:22px!important;height:32px!important}}
+
+/* Club sidebar: full poster when expanded, independent mark on the compact rail. */
+html .sicrety-pink .sicrety-home-club-card .pink-club-sidebar-mark{display:none}
+html .sicrety-pink .layout.sidebar-collapsed .sicrety-home-club-card .pink-club-sidebar-poster{display:none}
+html .sicrety-pink .layout.sidebar-collapsed .sicrety-home-club-card .pink-club-sidebar-mark{display:block;width:100%;max-width:38px;height:50px;object-fit:contain;margin:auto}
+html .sicrety-pink .layout.sidebar-collapsed .sicrety-home-club-card{padding:4px;border-radius:8px}
+@media(max-width:1350px){html .sicrety-pink .pink-sidebar.is-open .sicrety-home-club-card .pink-club-sidebar-poster{display:block}html .sicrety-pink .pink-sidebar.is-open .sicrety-home-club-card .pink-club-sidebar-mark{display:none}}
+
+/* V100G — preserve contrast of metallic Club mark in every state */
+html .sicrety-pink .pink-header .pink-club-entry,
+html .sicrety-pink .pink-header .pink-club-entry[aria-current="page"],
+html .sicrety-pink .pink-header .pink-club-entry:hover{background:#fff3f7!important;color:#a9003c!important;border:1px solid #edb9cd!important;box-shadow:none!important;gap:8px;min-height:42px}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry,
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry[aria-current="page"],
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry:hover{background:#251e2a!important;color:#ffafca!important;border-color:#674052!important}
+html .sicrety-pink .pink-header .pink-club-entry:hover{border-color:#fb025a!important}
+html .sicrety-pink .pink-header .pink-club-entry .pink-club-mark{width:24px;height:34px;object-fit:contain;opacity:1;filter:none!important}
+@media(max-width:600px){html .sicrety-pink .pink-header .pink-club-entry{width:36px;min-height:38px;padding:0;gap:0}html .sicrety-pink .pink-header .pink-club-entry .pink-club-mark{width:21px;height:30px}}
+
+/* V100H — compact, text-only Club entry */
+html .sicrety-pink .pink-header .pink-club-entry,
+html .sicrety-pink .pink-header .pink-club-entry:hover,
+html .sicrety-pink .pink-header .pink-club-entry[aria-current="page"]{width:auto!important;min-height:34px!important;padding:0 10px!important;border:0!important;border-radius:8px!important;box-shadow:none!important;background:transparent!important;color:#c90049!important;font-size:12px!important;letter-spacing:.055em}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry{color:#ff85b1!important}
+html .sicrety-pink .pink-header .pink-club-entry:hover{background:#fb025a12!important}
+html .sicrety-pink .pink-header .pink-club-entry span{display:inline!important}
+html .sicrety-pink .pink-header .pink-club-entry:focus-visible{outline:2px solid #fb025a;outline-offset:2px}
+html .sicrety-pink .sicrety-home-club-card .pink-club-sidebar-poster{width:100%;height:auto;object-fit:contain}
+.m107-brand img{object-fit:contain}
+
+/* V100I — compact Club symbol, no permanent outline or solid fill */
+html .sicrety-pink .pink-header .pink-club-entry{display:inline-flex!important;align-items:center;gap:6px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0 8px!important;min-height:36px!important}
+html .sicrety-pink .pink-header .pink-club-entry:hover{background:#fb025a12!important}
+html .sicrety-pink .pink-header .pink-club-entry .pink-club-mark{display:block!important;width:19px!important;height:28px!important;object-fit:contain!important;background:transparent!important;filter:none!important;flex:none}
+html .m98 .m107-brand img{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;width:34px;height:44px;object-fit:contain!important}
+
+/* V100K Club button */
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry,
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry[aria-current="page"]{background:#a60042!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:9px!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:hover{background:#c0004c!important;color:#fff!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry span{color:#fff!important;}
+
+/* V100L Club button */
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry,
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry[aria-current="page"],
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:hover,
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:active{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#c2185b!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry span{color:#c2185b!important;font-weight:800;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:hover span{color:#e83e83!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:focus-visible{outline:2px solid #c2185b!important;outline-offset:3px;}

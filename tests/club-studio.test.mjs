@@ -1,0 +1,5 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {initialStudio,updateService,saveDraft,addAvailability,studioAdapter} from '../src/club/studio.mjs'
+test('creator studio edits demo catalog and drafts without mutating initial data',()=>{const a=initialStudio(),b=updateService(a,'photo',{priceCents:9000,available:false});assert.equal(a.services[0].priceCents,15000);assert.equal(b.services[0].priceCents,9000);assert.throws(()=>updateService(a,'photo',{priceCents:-1,available:true}));assert.equal(saveDraft(b,' hello ').drafts[0].text,'hello');assert.throws(()=>saveDraft(b,' '))})
+test('availability prevents overlaps and real studio operations remain disabled',async()=>{const a=addAvailability(initialStudio(),'Monday','09:00','10:00');assert.throws(()=>addAvailability(a,'Monday','09:30','11:00'));assert.equal(addAvailability(a,'Monday','10:00','11:00').availability.length,2);for(const action of ['publish','payout','activateSubscription'])await assert.rejects(studioAdapter[action]())})

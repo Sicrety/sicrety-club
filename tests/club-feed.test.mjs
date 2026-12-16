@@ -1,0 +1,5 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {initialFeed,reduceFeed,canMessage} from '../src/club/feed.mjs'
+test('publish, like, comment and save',()=>{let s=initialFeed();s=reduceFeed(s,{type:'publish',id:'new',actor:'Alex',text:'hello'});assert.equal(s.posts[0].text,'hello');s=reduceFeed(s,{type:'like',id:'new',actor:'Alex'});assert.equal(s.posts[0].likes.length,1);s=reduceFeed(s,{type:'comment',id:'new',actor:'Alex',text:'test'});assert.equal(s.posts[0].comments.length,1);s=reduceFeed(s,{type:'save',id:'new'});assert.deepEqual(s.saved,['new'])})
+test('friendship gates messages',()=>{let s=initialFeed();assert.equal(canMessage(s,'a'),false);s=reduceFeed(s,{type:'accept-demo',id:'a'});assert.equal(canMessage(s,'a'),false);s=reduceFeed(s,{type:'friend',id:'a'});assert.equal(canMessage(s,'a'),false);s=reduceFeed(s,{type:'accept-demo',id:'a'});assert.equal(canMessage(s,'a'),true);s=reduceFeed(s,{type:'unfriend',id:'a'});assert.equal(canMessage(s,'a'),false)})

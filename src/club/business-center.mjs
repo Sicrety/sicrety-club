@@ -1,0 +1,5 @@
+import {TEAM} from './business.mjs'
+export const initialBusiness=()=>({team:TEAM.map(p=>({...p})),locations:[{id:'venue1',name:'Velvet Private Lounge',city:'São Paulo',country:'Brazil',hours:'18:00–23:00'}]})
+export function updateProfessional(state,id,changes){const p=state.team.find(x=>x.id===id);if(!p)throw Error('Unknown professional');const price=Number(changes.priceCents);if(!Number.isSafeInteger(price)||price<0||price>100000000)throw Error('Invalid price');return {...state,team:state.team.map(x=>x.id===id?{...x,priceCents:price,available:changes.available===true}:x)}}
+export function addLocation(state,data){const clean=v=>String(v??'').trim().slice(0,100);const name=clean(data.name),city=clean(data.city),country=clean(data.country),hours=clean(data.hours);if(!name||!city||!country||!hours)throw Error('Complete all location fields');return {...state,locations:[...state.locations,{id:`venue${state.locations.length+1}`,name,city,country,hours}]}}
+export const managementAdapter=Object.freeze({mode:'demo',async save(){throw Error('Business server unavailable')},async payout(){throw Error('Payments unavailable')}})

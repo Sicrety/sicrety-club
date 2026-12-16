@@ -1,0 +1,5 @@
+# SICRETY
+
+Pre-launch website preview. EVM Layer 1 powered by EROS Consensus. Public network, contracts and releases are pending.
+
+Official GitHub: https://github.com/Sicrety

@@ -1,0 +1,8 @@
+export const TEAM=Object.freeze([
+{id:'b1',name:'Isabella',gender:'Woman',category:'Fashion & Modeling',city:'São Paulo',mode:'In person',title:'Fashion editorial session',priceCents:10000,duration:60,available:true,media:'business-team-01.webp'},
+{id:'b2',name:'Alexander',gender:'Man',category:'Photography',city:'São Paulo',mode:'In person',title:'Portrait photography',priceCents:12000,duration:60,available:true,media:'business-team-02.webp'},
+{id:'b3',name:'Morgan',gender:'Non-binary',category:'Digital Art',city:'',mode:'Online',title:'Digital illustration workshop',priceCents:8000,duration:45,available:true,media:'business-team-03.webp'}
+].map(Object.freeze))
+export function filterTeam({query='',gender='',mode='',category='',city='',maxCents=Infinity,availableOnly=false}={}){const norm=x=>String(x).trim().toLowerCase();return TEAM.filter(p=>norm(p.name+' '+p.title).includes(norm(query))&&(!gender||p.gender===gender)&&(!mode||p.mode===mode)&&(!category||p.category===category)&&(!city||p.mode==='Online'||norm(p.city).includes(norm(city)))&&p.priceCents<=maxCents&&(!availableOnly||p.available))}
+export function businessQuote(id){const p=TEAM.find(p=>p.id===id);if(!p?.available)throw new Error('Unavailable demo professional');return {professionalId:id,amountCents:p.priceCents,currency:'USDX',payable:false,mode:'demo'}}
+export const businessAdapter=Object.freeze({mode:'demo',async list(filters){return filterTeam(filters)},async quote(id){return businessQuote(id)},async reserve(){throw new Error('Live bookings unavailable')},async pay(){throw new Error('Live payments unavailable')}})

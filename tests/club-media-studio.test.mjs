@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mediaDetails,mediaStyle} from '../src/club/media-studio.mjs';
+test('media metadata defaults private and clamps framing',()=>{const d=mediaDetails({title:' test ',tags:'#Club #Club, #Art',visibility:'invalid',x:200,y:-5,zoom:9,likes:false});assert.equal(d.title,'test');assert.deepEqual(d.tags,['Club','Art']);assert.equal(d.visibility,'private');assert.equal(d.likes,false);assert.equal(d.x,100);assert.equal(d.y,0);assert.equal(d.zoom,2);assert.equal(mediaStyle(d).objectPosition,'100% 0%')});

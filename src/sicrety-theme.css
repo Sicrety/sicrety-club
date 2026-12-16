@@ -1,0 +1,83 @@
+/* Global theme tokens: literal fallbacks in every stylesheet preserve the approved light mode. */
+html[data-sicrety-theme="dark"] {
+  color-scheme: dark;
+  --sct-dark-1: #493748;
+  --sct-dark-2: #211b24;
+  --sct-dark-3: #f2eaf0;
+  --sct-dark-4: #ff629b;
+  --sct-dark-5: #bdb0bd;
+  --sct-dark-6: rgba(44,32,46,0.612);
+  --sct-dark-7: rgba(44,32,46,0.502);
+  --sct-dark-8: #b9b7ff;
+  --sct-dark-9: #2c202e;
+  --sct-dark-10: #ffd078;
+  --sct-dark-11: #70d9a9;
+  --sct-dark-12: rgba(73,55,72,0.18);
+  --sct-dark-13: rgba(33,27,36,0.58);
+  --sct-dark-14: #35283a;
+  --sct-dark-15: rgba(33,27,36,0.9);
+  --sct-dark-16: rgba(33,27,36,0.196);
+  --sct-dark-17: rgba(33,27,36,0.62);
+  --sct-dark-18: rgba(73,55,72,0.22);
+  --sct-dark-19: rgba(73,55,72,0.25);
+  --sct-dark-20: rgba(73,55,72,0.45);
+  --sct-dark-21: rgba(73,55,72,0.17);
+  --sct-dark-22: rgba(73,55,72,0.15);
+  --sct-dark-23: rgba(73,55,72,0.23);
+  --sct-dark-24: rgba(33,27,36,0.6);
+  --sct-dark-25: rgba(33,27,36,0.929);
+  --sct-dark-26: rgba(33,27,36,0.925);
+  --sct-dark-27: rgba(33,27,36,0.788);
+  --sct-dark-28: rgba(33,27,36,0.94);
+  --sct-dark-29: rgba(33,27,36,0.78);
+  --sct-dark-30: rgba(33,27,36,0.92);
+  --sct-dark-31: rgba(33,27,36,0.96);
+  --sct-dark-32: rgba(33,27,36,0.72);
+  --sct-dark-33: rgba(33,27,36,0.34);
+  --sct-dark-34: rgba(33,27,36,0.18);
+  --sct-dark-35: rgba(33,27,36,0.74);
+  --sct-dark-36: rgba(33,27,36,0.65);
+  --sct-dark-37: #403044;
+  --sct-dark-38: rgba(33,27,36,0.68);
+  --sct-dark-39: rgba(64,48,68,0.392);
+  --sct-dark-40: rgba(73,55,72,0.667);
+  --sct-dark-41: rgba(73,55,72,0.737);
+  --sct-dark-42: rgba(33,27,36,0.588);
+  --sct-dark-43: rgba(53,40,58,0.424);
+  --sct-dark-44: rgba(53,40,58,0.471);
+  --sct-dark-45: rgba(44,32,46,0.267);
+  --sct-dark-46: rgba(73,55,72,0.698);
+  --sct-dark-47: rgba(73,55,72,0.333);
+  --sct-dark-48: rgba(73,55,72,0.533);
+  --sct-dark-49: rgba(64,48,68,0.22);
+  --sct-dark-50: rgba(64,48,68,0.34);
+  --sct-dark-51: rgba(73,55,72,0.72);
+  --sct-dark-52: rgba(73,55,72,0.62);
+  --sct-dark-53: rgba(33,27,36,0.52);
+  --sct-dark-54: rgba(73,55,72,0.95);
+  --sct-dark-55: rgba(73,55,72,0.38);
+  --sct-dark-56: rgba(33,27,36,0.8);
+  --sct-dark-57: rgba(73,55,72,0.16);
+  --sct-dark-58: rgba(73,55,72,0.2);
+  --sct-dark-59: rgba(73,55,72,0.24);
+  --sct-dark-60: rgba(53,40,58,0.2);
+  --sct-dark-61: rgba(73,55,72,0.35);
+}
+
+/* Shared control, available on desktop and mobile. */
+.sicrety-pink .pink-header .sicrety-theme-toggle { display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;padding:0;border-radius:9px;border:1px solid #eadde5;background:transparent;color:#c90049;cursor:pointer; }
+.sicrety-pink .pink-header .sicrety-theme-toggle svg {width:19px;height:19px;}
+.sicrety-theme-toggle:focus-visible {outline:2px solid #fb025a;outline-offset:3px;}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .sicrety-theme-toggle {background:#2c202e;color:#ff77a8;border-color:#493748;}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .brand,html[data-sicrety-theme="dark"] .sgf-brand img[src="/sicrety-logo.webp"],html[data-sicrety-theme="dark"] .sicrety-brand-logo {content:url('/sicrety-logo-dark.webp');}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-main {background:radial-gradient(ellipse at 55% 0%,#381329 0%,transparent 55%),#17121a;}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header,html[data-sicrety-theme="dark"] .sicrety-pink .pink-sidebar {background:#211b24;}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-home .hero-photo {filter:brightness(.76);}
+html[data-sicrety-theme="dark"] input::placeholder,html[data-sicrety-theme="dark"] textarea::placeholder {color:#b9aaba;opacity:1;}
+html[data-sicrety-theme="dark"] select option {background:#211b24;color:#f2eaf0;}
+html[data-sicrety-theme="dark"] :focus-visible {outline-color:#ff629b;}
+@media(max-width:480px){.sicrety-pink .pink-header .sicrety-theme-toggle{flex-basis:32px;width:32px;height:34px}.sicrety-pink .pink-header{gap:5px;padding-inline:8px}.sicrety-pink .pink-header .brand{width:clamp(75px,22vw,105px)}}
+
+/* V099C — preserve bundled header images and transparent theme control. */
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .brand{content:normal!important}
+.sicrety-pink .pink-header .sicrety-theme-toggle,html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .sicrety-theme-toggle{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--sct-dark-4,#FB025A)}

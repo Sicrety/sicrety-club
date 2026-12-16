@@ -1,0 +1,18 @@
+import Nearby from './Nearby'
+import Communication from './Communication'
+import {initialCommunication} from './communication.mjs'
+import Marketplace from './Marketplace'
+import BusinessCenter from './BusinessCenter'
+import BusinessExperience from './BusinessExperience'
+import {useEffect,useState} from 'react'
+import {Link} from 'react-router-dom'
+import {CLUB_MEDIA,demoClubAdapter} from './core.mjs'
+import './social-core.css'
+import SocialFeed from './SocialFeed'
+import ProfileStudio from './ProfileStudio'
+import CreatorServices from './CreatorServices'
+import CreatorStudio from './CreatorStudio'
+export {MediaSlot} from './MediaSlot'
+import {MediaSlot} from './MediaSlot'
+function Directory(){const [filters,setFilters]=useState({query:'',role:'',country:'',region:'',city:''});const [results,setResults]=useState([]);useEffect(()=>{let active=true;demoClubAdapter.searchProfiles(filters).then(rows=>{if(active)setResults(rows)});return()=>{active=false}},[filters]);return <><p>Fictional directory. No GPS, personal coordinates or live tracking.</p><div className="sc87-filters">{['query','country','region','city'].map(key=><label key={key}>{key==='query'?'Name':key}<input value={filters[key]} onChange={e=>setFilters(old=>({...old,[key]:e.target.value}))}/></label>)}<label>Category<select value={filters.role} onChange={e=>setFilters(old=>({...old,role:e.target.value}))}><option value="">All</option>{['member','creator','business'].map(r=><option key={r}>{r}</option>)}</select></label></div><div className="ce-details">{results.map(p=><div key={p.id}><strong>{p.name}</strong><small>{p.city}, {p.region}, {p.country}</small><Link to={`/club/${p.role}`}>Open fictional profile ↗</Link></div>)}</div>{!results.length&&<p>No matching demo profiles.</p>}</>}
+export default function SocialCore({tab,role}){const [visibility,setVisibility]=useState('private');const [communication,setCommunication]=useState(initialCommunication);if(['Stories','Notifications','Live & Calls'].includes(tab))return <Communication key={role+tab} role={role} tab={tab} state={communication} setState={setCommunication}/>;if(tab==='Marketplace')return <Marketplace key={role}/>;if(tab==='Business Center')return role==='business'?<BusinessCenter/>:<p>Business preview only.</p>;if(['Business Directory','Models & Team','Services'].includes(tab))return <BusinessExperience/>;if(tab==='Creator Studio')return role==='creator'?<CreatorStudio/>:<p>Creator membership required in this preview.</p>;if(tab==='Professional Services')return <CreatorServices/>;if(tab==='My Profile')return <ProfileStudio key={role} role={role}/>;if(['Social Feed','Friends & Following','Friend Messages','Saved Posts'].includes(tab))return <SocialFeed role={role} tab={tab}/>;if(tab==='Nearby'||tab==='Bookings')return <Nearby/>;if(tab==='Search')return <Directory/>;if(tab==='Settings')return <><p>Local demonstration only. Preferences are not saved to an account.</p><label>Profile visibility <select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="private">Private</option><option value="public">Public preview</option></select></label><p>Location sharing: off. Age and identity verification unavailable.</p></>;if(tab==='Notifications')return <p>No live notifications. Notification service not connected.</p>;const slots=tab==='Marketplace'?CLUB_MEDIA.marketplace:tab==='Stories'?CLUB_MEDIA[role].filter(s=>s.name.includes('story')):CLUB_MEDIA[role];return <><p>Reserved media · No real uploads, minting or transactions.</p><div className="sc87-grid">{slots.map(slot=><MediaSlot key={slot.name} slot={slot}/>)}</div>{!slots.length&&<p>No story media reserved for this profile yet.</p>}</>}

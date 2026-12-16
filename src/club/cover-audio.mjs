@@ -1,0 +1,3 @@
+export const localAsset = m => typeof m?.url==='string' && m.url.startsWith('blob:');
+export function audioSettings(a){if(!localAsset(a))return null;const d=Number(a.duration);if(!Number.isFinite(d)||d<=0)return null;const clamp=(v,min,max,def)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):def;const start=clamp(a.start,0,Math.max(0,d-.01),0);return {url:a.url,name:String(a.name||'Audio').slice(0,120),duration:d,start,end:clamp(a.end,start+.01,Math.min(d,start+60),Math.min(d,start+60)),volume:clamp(a.volume,0,1,.75),original:clamp(a.original,0,1,.5),loop:a.loop!==false};}
+export const coverFor=(post,items)=>post?.customCover||items[0];

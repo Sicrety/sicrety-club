@@ -1,0 +1,48 @@
+/* V098P: shared responsive polish. Existing theme tokens remain authoritative. */
+.member97.m98 { --club-focus: #fb025a; }
+.m98 .m98-layout > *, .m98 .cp-grid > *, .m98 .cp98 form > *,
+.m98 .m98-heading > *, .m98 .sp98-save > * { min-width: 0; }
+.m98 .m98-main, .m98 .cp98, .m98 .cp98 article, .m98 .m98-post,
+.m98 .m98-person, .m98 .sc98-head { overflow-wrap: anywhere; }
+.m98 .m98-heading h2, .m98 .cp98 h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.25; }
+.m98 .cp98 h3 { line-height: 1.35; }
+.m98 .cp98 .cp-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.m98 .cp98 input:not([type=checkbox]):not([type=radio]), .m98 .cp98 select,
+.m98 .cp98 textarea { max-width: 100%; min-width: 0; }
+.m98 .cp98 textarea { resize: vertical; min-height: 88px; }
+.m98 .cp98 button, .m98 .m98-actions button, .m98 .m98-tabs button { min-height: 40px; }
+.m98 .cp98 .cp-actions, .m98 .sp98-save, .m98 .ms-feed-toolbar { flex-wrap: wrap; }
+.m98 .m98-home-tabs { max-width: 100%; overscroll-behavior-inline: contain; }
+.m98 :is(button,a,input,select,textarea):focus-visible, .sp98-switch :is(button,a):focus-visible {
+  outline: 2px solid var(--club-focus, #fb025a); outline-offset: 3px;
+}
+.m98 .cp98 img, .m98 .cp98 video { max-width: 100%; }
+.m98 .m98-menu button { min-height: 42px; }
+.m98 .m98-menu button span { overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  .m98 .m98-menu { max-height: min(78vh, 800px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (max-width: 760px) {
+  .member97.m98 { padding-inline: 8px !important; padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+  .m98 .m98-layout, .m98.m98-collapsed .m98-layout { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .m98 .m98-top { gap: 6px; padding: 8px; flex-wrap: wrap; }
+  .m98 .m98-top button { min-width: 44px; min-height: 44px; justify-content: center; }
+  .m98 .m98-top > a { overflow-wrap: anywhere; }
+  .m98 .m98-main { padding: 12px; }
+  .m98 .m98-menu.m98-mobile-open { max-height: 65vh; overflow-y: auto; }
+  .m98 .m98-menu button, .m98 .cp98 button, .m98 .m98-bottom button { min-height: 44px; }
+  .m98 .m98-bottom { padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); gap: 2px; }
+  .m98 .m98-bottom button { flex: 1 1 0; min-width: 0; padding: 4px 2px; }
+  .m98 .m98-bottom small { overflow-wrap: anywhere; text-align: center; }
+  .m98 .cp98 input:not([type=checkbox]):not([type=radio]), .m98 .cp98 select,
+  .m98 .cp98 textarea, .m98 .ms-feed-toolbar input { font-size: 16px; }
+  .m98 .cp98 .cp-grid { grid-template-columns: minmax(0,1fr); }
+  .m98 .cp98 .cp-actions > button { flex: 1 1 120px; }
+  .m98 .sc98-cover { aspect-ratio: 2 / 1; }
+  .m98 .m98-heading { gap: 4px 10px; }
+  .sp98-switch { flex-wrap: wrap; }
+  .sp98-switch button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m98 *, .sp98-switch * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

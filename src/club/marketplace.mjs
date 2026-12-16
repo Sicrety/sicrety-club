@@ -1,0 +1,6 @@
+import {CLUB_MEDIA} from './core.mjs'
+export const catalog=Object.freeze(CLUB_MEDIA.marketplace.map((slot,i)=>Object.freeze({id:slot.name,slot,title:i<3?['Member Membership','Creator Membership','Business Membership'][i]:`SICRETY Collectible ${i-2}`,category:i<3?'Membership':'Collectible',priceCents:[1500,5000,50000,1200,2500,4000,6500,9000,12000][i],seller:'Fictional SICRETY collection'})))
+export function searchMarket({query='',category='',maxCents=Infinity}={}){return catalog.filter(x=>(!category||x.category===category)&&x.title.toLowerCase().includes(String(query).trim().toLowerCase())&&x.priceCents<=maxCents)}
+export function toggleFavorite(ids,id){if(!catalog.some(x=>x.id===id))throw Error('Unknown NFT');return ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]}
+export function previewOffer(id,cents){if(!catalog.some(x=>x.id===id)||!Number.isSafeInteger(cents)||cents<=0||cents>100000000)throw Error('Invalid demo offer');return {id,cents,status:'local-draft',submitted:false}}
+export const marketAdapter=Object.freeze({mode:'demo',async list(filters){return searchMarket(filters)},async buy(){throw Error('Verified marketplace unavailable')},async mint(){throw Error('Verified NFT contract unavailable')},async submitOffer(){throw Error('Verified marketplace unavailable')}})

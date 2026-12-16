@@ -1,0 +1,3 @@
+{
+  "pattern": "\\{\\{\\d+\\}\\}|\\$\\{[^{}]+\\}|\\{[A-Za-z_][A-Za-z0-9_]*\\}|https?://[^\\s<>\"\\)\\]\\},;]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}|(?<![A-Za-z0-9_])(?:[A-Za-z0-9-]+\\.)+(?:com|org|net|io|club|dev|app)(?:/[^\\s<>\"\\)\\]\\},;]+)?|0x[0-9A-Fa-f]+|(?<![A-Za-z0-9_])(?:SICRETY|BSC-USD|tSICY|tUSDX|SICY|USDX|EROS|VRF|NFTs?|Web3|BNB|BEP-20|ERC-20|USDT|EVM|RPC|DKG|P2P|API|JSON|HTTPS?|IPFS|SHA-256|UUID|IANA|Solana|Ethereum|Bitcoin|GitHub|TikTok|Discord|Reddit|YouTube|Binance|MetaMask|WalletConnect)(?![A-Za-z0-9_])|[\u2212-]?\\d+(?:[.,:/]\\d+)*(?:\\s?%|\\+)?"
+}
