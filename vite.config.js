@@ -18,16 +18,10 @@ function publishAsset(name) {
   if (existsSync(target) && !lstatSync(target).isFile()) rmSync(target, {recursive:true,force:true})
   copyFileSync(source, target)
 }
-for (const name of ['sicrety-logo.webp','sicrety-logo-dark.webp','sicrety-mark.webp','sicrety-favicon.png','usdx.webp','sicrety-pink-hero.webp','robots.txt','site.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','llms.txt']) {
+for (const name of ['club-icon.png','sicrety-logo.webp','sicrety-logo-dark.webp','sicrety-mark.webp','sicrety-favicon.png','usdx.webp','sicrety-pink-hero.webp','robots.txt','site.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','llms.txt']) {
   publishAsset(name)
 }
 mkdirSync(resolve(publicDir,'club-media'),{recursive:true}); for(const name of ['hero.webp','women.webp','men.webp','trans.webp','nonbinary.webp','couples.webp','all.webp','access.webp']) publishAsset('club-media/'+name)
-// SICRETY Draw: publish only the 25 explicitly numbered character images.
-mkdirSync(resolve(publicDir, 'sicrety-draw/characters'), { recursive: true })
-for (let i = 1; i <= 25; i++) {
-  const name = `${String(i).padStart(2, '0')}.webp`
-  publishAsset('sicrety-draw/characters/'+name)
-}
 // Remove only unapproved files, never the complete live asset directory.
 function prune(dir, prefix='') {
   for (const item of readdirSync(dir, {withFileTypes:true})) {

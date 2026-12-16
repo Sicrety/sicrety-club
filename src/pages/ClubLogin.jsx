@@ -1,3 +1,5 @@
+import clubWordmarkLight from '../assets/sicrety-club-wordmark-light.webp'
+import clubWordmarkDark from '../assets/sicrety-club-wordmark-dark.webp'
 import clubMark from '../assets/sicrety-club-mark.webp'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -17,7 +19,7 @@ export default function ClubLogin({walletState,onConnect}) {
  return <main className="club-login" aria-labelledby="club-login-title">
   <Link className="cl-back" to="/club">← Back to Club</Link>
   <div className="cl-layout">
-   <section className="cl-hero"><div className="cl-brand"><img className="cl-mark" src={clubMark} alt=""/><span>SICRETY <em>CLUB</em></span></div><div className="cl-editorial"><span className="cl-kicker">THE PRIVATE SOCIAL EXPERIENCE</span><h2>Beyond Desire.<br/><em>Beyond Ordinary.</em></h2><p>A space to connect, express and discover.</p></div><div className="cl-signature"><LockKeyhole size={17}/> Privacy is Freedom. <span>18+</span></div></section>
+   <section className="cl-hero"><div className="cl-brand"><img className="club-login-wordmark club-official-wordmark club-wordmark-light" src={clubWordmarkLight} alt="SICRETY CLUB"/><img className="club-login-wordmark club-official-wordmark club-wordmark-dark" src={clubWordmarkDark} alt="SICRETY CLUB"/></div><div className="cl-editorial"><span className="cl-kicker">THE PRIVATE SOCIAL EXPERIENCE</span><h2>Beyond Desire.<br/><em>Beyond Ordinary.</em></h2><p>A space to connect, express and discover.</p></div><div className="cl-signature"><LockKeyhole size={17}/> Privacy is Freedom. <span>18+</span></div></section>
    <section className="cl-auth"><span className="cl-kicker">WELCOME BACK</span><h1 id="club-login-title">Sign in to Club</h1><p>Choose your account type to continue.</p>
     <div className="cl-grid" role="group" aria-label="Account type">{roles.map(({id,name,icon:Icon})=><button type="button" key={id} className="cl-role" aria-pressed={role===id} onClick={()=>setRole(id)}><Icon size={20}/><span>{name}</span></button>)}</div>
     <label className="cl-age"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)}/> I confirm that I am 18 or older.</label>

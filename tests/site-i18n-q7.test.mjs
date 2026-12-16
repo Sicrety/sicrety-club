@@ -45,9 +45,9 @@ test('authored same-language labels and legacy dictionaries retain precedence',(
  assert.ok(hasTranslation('pt-BR','Swap'));assert.equal(translate('pt-BR','Swap'),'Swap');
  assert.ok(!hasTranslation('pt-BR','not-an-existing-key-123456'));
 });
-test('expanded source inventory includes business, legal, network and template keys',()=>{
- const keys=inventory();for(const key of ['My Team','Business Studio','Customers','Stock quantity','Invalid appointment','Public Testnet','Information we may collect','Enter a valid USDX price','Choose valid opening hours'])assert.ok(keys[key],key);
- assert.ok(Object.keys(keys).length>1600);
+test('expanded source inventory includes business, legal and template keys',()=>{
+ const keys=inventory();for(const key of ['My Team','Business Studio','Customers','Stock quantity','Invalid appointment','Information we may collect','Enter a valid USDX price','Choose valid opening hours'])assert.ok(keys[key],key);
+ assert.ok(Object.keys(keys).length>500);
 });
 test('all transformed JSX parses and transpiles without syntactic errors',()=>{
  for(const file of files(path.resolve('src'))){if(file.includes('/i18n/'))continue;const source=fs.readFileSync(file,'utf8'),out=transform(source,file,'/src/i18n/AutoText.jsx')??source;const ast=ts.createSourceFile(file,out,ts.ScriptTarget.Latest,true,ts.ScriptKind.JSX);assert.deepEqual(ast.parseDiagnostics.map(d=>ts.flattenDiagnosticMessageText(d.messageText,' ')),[],file);const transpiled=ts.transpileModule(out,{fileName:file,compilerOptions:{jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ESNext,module:ts.ModuleKind.ESNext},reportDiagnostics:true});assert.deepEqual(transpiled.diagnostics?.filter(d=>d.category===ts.DiagnosticCategory.Error).map(d=>ts.flattenDiagnosticMessageText(d.messageText,' '))??[],[],file);}

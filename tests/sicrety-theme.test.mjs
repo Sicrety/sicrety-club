@@ -14,9 +14,9 @@ test('global theme toggles, persists and tolerates blocked storage',()=>{
 test('theme is bootstrapped before React and shared by all routes and overlays',()=>{
  assert.match(read('index.html'),/localStorage.getItem\("sicrety-theme"\)/)
  assert.match(read('src/main.jsx'),/import '\.\/sicrety-theme.css'/)
- assert.match(read('src/components/SicretyPinkShell.jsx'),/<HeaderSettings network=/)
- assert.match(read('src/components/HeaderSettings.jsx'),/applyTheme\(value,document.documentElement,storage\)/)
+ assert.match(read('src/components/ClubStandaloneShell.jsx'),/<ThemeToggle\//)
+ assert.match(read('src/components/ThemeToggle.jsx'),/applyTheme/)
  assert.match(read('src/sicrety-theme.css'),/html\[data-sicrety-theme="dark"\]/)
- for(const p of ['src/styles.css','src/sicrety-pink.css','src/pages/sicrety-club.css','src/pages/club-experience.css','src/pages/sicrety-platform.css','src/pages/sicy-sale.css','src/pages/sicrety-draw.css','src/components/sicrety-footer.css','src/components/club-membership-pricing.css','src/components/genesis-vrf-credit.css'])assert.match(read(p),/var\(--sct-dark-/ ,p)
+ for(const p of ['src/styles.css','src/sicrety-pink.css','src/pages/sicrety-club.css','src/pages/club-experience.css','src/components/club-membership-pricing.css'])assert.match(read(p),/var\(--sct-dark-/ ,p)
  assert.match(read('vite.config.js'),/sicrety-logo-dark\.webp/)
 })

@@ -1,3 +1,4 @@
+import clubMark from '../assets/sicrety-club-mark.webp'
 import { useEffect, useRef } from 'react'
 import { Wallet, QrCode, ShieldCheck, X } from 'lucide-react'
 import { usePlatformNetwork } from '../hooks/usePlatformNetwork'
@@ -14,7 +15,7 @@ export default function SicretyWalletPreview({ open, onClose }) {
     if (!open && node.open) node.close()
   }, [open])
   return <dialog ref={dialog} className="sicrety-wallet-preview" aria-labelledby="sicrety-wallet-title" onCancel={onClose} onClose={onClose}>
-    <header><img src="/sicrety-mark.webp" alt=""/><button type="button" autoFocus onClick={onClose} aria-label="Close wallet dialog"><X size={20}/></button></header>
+    <header><img src={clubMark} alt=""/><button type="button" autoFocus onClick={onClose} aria-label="Close wallet dialog"><X size={20}/></button></header>
     <h2 id="sicrety-wallet-title">Connect wallet</h2>
     <p>{network.name} · Pre-launch</p>
     <div className="sicrety-wallet-method"><Wallet size={22}/><div><strong>MetaMask</strong><small>Browser and mobile wallet</small></div><span>Pending</span></div>

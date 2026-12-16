@@ -1,15 +1,15 @@
-# SICRETY website
+# SICRETY CLUB
 
-Pre-launch React/Vite portal. Public network parameters, RPC and application contracts remain unconfigured. No wallet or financial transaction is enabled.
+Independent React/Vite private membership preview. Login at `/`, public presentation at `/club`, and Member, Creator and Business previews under `/club/`. No real authentication, age verification, wallet connection, payments or messaging are enabled.
 
 ## Development
 
-`npm ci` then `npm run dev`. Run `node --test tests/*.test.mjs` and `npm run build` before publication.
+`npm ci` then `npm run dev -- --port 5174 --strictPort`. Run `node --test tests/*.test.mjs` and `npm run build` before publication.
 
 ## Translation
 
-The source language is English. Run `node scripts/i18n/inventory.mjs` to discover static text. Local translation uses `scripts/i18n/translate.py` and the existing CPU-only environment; generated JSON is versioned. Dynamic interface coverage remains under development.
+English source, 20 supported languages. Run `npm run i18n:inventory` to discover text. The local CPU translation engine and generated catalogs are retained. Some translations require review.
 
 ## Publication
 
-The GitHub Pages workflow is deliberately disabled until approval. The website builds from source and committed translation catalogs; Python, AI models and credentials are not needed at deployment.
+No deployment configured. Shared theme, styles, and disabled network integration metadata are retained for compatibility.

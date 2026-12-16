@@ -1,5 +1,3 @@
-# SICRETY
+# SICRETY CLUB
 
-Pre-launch website preview. EVM Layer 1 powered by EROS Consensus. Public network, contracts and releases are pending.
-
-Official GitHub: https://github.com/Sicrety
+Private membership platform preview. No real authentication, payments or messaging available.
