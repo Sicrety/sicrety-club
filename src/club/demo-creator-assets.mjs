@@ -1,0 +1,11 @@
+import {createCreatorDemo} from './demo-creator.mjs';
+import a0 from '../assets/club-demo/valentina-avatar.webp';
+import a1 from '../assets/club-demo/valentina-cover.webp';
+import a2 from '../assets/club-demo/valentina-post-01.webp';
+import a3 from '../assets/club-demo/valentina-post-02.webp';
+import a4 from '../assets/club-demo/valentina-post-03.webp';
+import a5 from '../assets/club-demo/valentina-post-04.webp';
+import a6 from '../assets/club-demo/valentina-post-05.webp';
+import a7 from '../assets/club-demo/valentina-post-06.webp';
+import a8 from '../assets/club-demo/valentina-story-01.webp';
+export const makeCreatorDemo=()=>createCreatorDemo({'avatar':a0,'cover':a1,'post-01':a2,'post-02':a3,'post-03':a4,'post-04':a5,'post-05':a6,'post-06':a7,'story-01':a8});
