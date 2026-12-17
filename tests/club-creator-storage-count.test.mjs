@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {referencedDemoStorage} from '../src/club/creator-storage-count.mjs';
+test('counts referenced bundled files once, excludes unrelated files and handles cycles',()=>{const s={a:'a',b:['a','b','blob:c']};s.self=s;assert.deepEqual(referencedDemoStorage(s,[['a',12],['b',20],['c',50]]),{count:2,bytes:32});assert.deepEqual(referencedDemoStorage({},[['a',12]]),{count:0,bytes:0})});

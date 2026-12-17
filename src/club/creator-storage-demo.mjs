@@ -1,0 +1,11 @@
+import a0 from "../assets/club-demo/valentina-avatar.webp";
+import a1 from "../assets/club-demo/valentina-cover.webp";
+import a2 from "../assets/club-demo/valentina-post-01.webp";
+import a3 from "../assets/club-demo/valentina-post-02.webp";
+import a4 from "../assets/club-demo/valentina-post-03.webp";
+import a5 from "../assets/club-demo/valentina-post-04.webp";
+import a6 from "../assets/club-demo/valentina-post-05.webp";
+import a7 from "../assets/club-demo/valentina-post-06.webp";
+import a8 from "../assets/club-demo/valentina-story-01.webp";
+import {referencedDemoStorage} from "./creator-storage-count.mjs";
+export const demoStorage=snapshot=>referencedDemoStorage(snapshot,[[a0,70150],[a1,63592],[a2,111836],[a3,123312],[a4,115994],[a5,134196],[a6,134562],[a7,93180],[a8,66132]]);
