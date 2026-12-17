@@ -2,7 +2,7 @@
 
 /* CLUB V003Q — premium service catalog */
 html body .sc90{--sc90-panel:#f1edf2;--sc90-input:#fff;--sc90-text:#251521;--sc90-muted:#6d6069;color:var(--sc90-text);gap:16px}
-html[data-sicrety-theme="dark"] body .sc90{--sc90-panel:#162338;--sc90-input:#203149;--sc90-text:#f5f7ff;--sc90-muted:#b8c7de}
+html[data-sicrety-theme="dark"] body .sc90{--sc90-panel:#18181B;--sc90-input:#27272A;--sc90-text:#FAFAFA;--sc90-muted:#D4D4D8}
 html body .sc90 :is(header,article,.sc90-filters,.sc90-summary){background:var(--sc90-panel);color:var(--sc90-text);border:0!important;box-shadow:none!important;border-radius:18px;padding:18px}
 html body .sc90 .sc90-intro{display:flex;align-items:center;gap:16px;padding:22px}.sc90-intro>svg{color:#fb025a;flex-shrink:0}.sc90-intro h2,.sc90-intro p{margin:0}.sc90-intro p{margin-top:6px;color:var(--sc90-muted)}
 html body .sc90 .sc90-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px;align-items:stretch}
