@@ -24,3 +24,25 @@ html[data-sicrety-theme="dark"] .m98-menu .cn-nav{--cn-accent:#ff86b1;--cn-muted
 .m98-menu .cn-nav .cn-favorite-title{display:flex;align-items:center;gap:6px;padding:7px 6px;color:var(--cn-accent);font-size:10px;font-weight:750;text-transform:uppercase}
 .m98-menu .cn-nav[data-compact=yes]{padding:0 2px 8px}.m98-menu .cn-nav[data-compact=yes] .cn-row .cn-link{justify-content:center;padding:8px 0}.m98-menu .cn-nav[data-compact=yes] .cn-row .cn-link>span{display:none}.m98-menu .cn-nav[data-compact=yes] .cn-row .cn-link>svg{width:20px!important;height:20px!important;flex-basis:20px!important}
 @media(max-width:760px){.m98-menu .cn-nav .cn-row .cn-link{min-height:44px}.m98-menu .cn-nav .cn-row .cn-star{flex-basis:36px;width:36px;min-width:36px;min-height:44px}.m98-menu .cn-nav .cn-heading{min-height:40px}}
+
+/* V005R: creator workspace only; desktop unchanged */
+@media(max-width:900px){
+.club-workspace .m98-main :is(.scd-metrics,.scd-tools,.cstudio-metrics,.cstudio-tools,.cex-metrics,.caud-metrics,.cg-metrics,.csvh-metrics,.cavi-metrics,.cbj-metrics,.clive-event-metrics,.cw-metrics,.cf-metrics,.canal-metrics,.canal-tools,.cprivacy-metrics,.cprivacy-links,.cstore-grid,.cstore-plans,.cweb3-metrics,.scv-stats,.scv-actions){grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0}
+.club-workspace .m98-main :is(.scd-insights,.cex-list,.caud-plan-form,.caud-simulator,.caud-filter,.cg-filters,.csvh-booking,.csvh-filter,.csvh-form,.cbj-filters,.clive-layout,.cf-columns,.cf-form,.canal-columns,.canal-filters,.cprivacy-professional,.cw-form,.scv-overview){grid-template-columns:minmax(0,1fr)!important;min-width:0}
+.club-workspace .m98-main :is(.scd-media,.cstudio-media,.cmgr-grid:not(.cmgr-list),.scv-gallery){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.club-workspace .m98-main .cavi-week{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.club-workspace .m98-main :is(.caud-plans,.caud-subs,.cg-grid,.csvh-cards,.cbj-grid,.cw-grid,.cweb3-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.club-workspace .m98-main :is(.scd-dashboard,.cstudio,.cex-list,.clive-layout,.canal,.cstore,.scv-premium) :is(input,select,textarea,button){max-width:100%;min-width:0;box-sizing:border-box}
+.club-workspace .m98-main :is(.scd-dashboard,.cstudio,.canal,.cstore,.scv-premium) :is(h2,h3,p,small,button){overflow-wrap:anywhere}
+.club-workspace .m98-main :is(.canal-table){max-width:100%;overflow-x:auto}
+.club-workspace .m98-main .canal-table table{min-width:460px}
+}
+@media(max-width:600px){
+.club-workspace .m98-main :is(.scd-tools,.cstudio-tools,.cstudio-actions,.caud-plans,.caud-subs,.cg-grid,.csvh-cards,.cbj-grid,.cw-grid,.cweb3-grid,.cprivacy-links,.scv-actions){grid-template-columns:minmax(0,1fr)!important}
+.club-workspace .m98-main :is(.scd-media,.cstudio-media,.cmgr-grid:not(.cmgr-list),.scv-gallery){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.club-workspace .m98-main :is(.scd-hero-actions,.cstudio-actions,.cstudio-filters){flex-wrap:wrap}
+.club-workspace .m98-main :is(.scd-dashboard,.cstudio,.canal,.cstore,.scv-premium) button{min-height:44px;white-space:normal}
+.club-workspace .m98-menu .cn-nav .cn-heading{min-height:44px}
+.club-workspace .m98-menu .cn-nav .cn-search input{min-height:32px;font-size:16px}
+}
+@media(max-width:380px){.club-workspace .m98-main :is(.cstore-plans,.cavi-week){grid-template-columns:minmax(0,1fr)!important}}
