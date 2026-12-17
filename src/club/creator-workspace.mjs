@@ -1,7 +1,7 @@
 import {MEMBER_GROUPS} from './member-nav.mjs';
 import {PRO_TABS} from './creator-pro.mjs';
 export function creatorGroups(){
- const groups=[['Creator workspace',['Creator Dashboard','Creator Studio','My Showcase','Media Manager','Exclusive Content']],['Audience',['My Plans','Subscribers','Benefits','Marketing']],['Professional services',['My Services','Availability','Presence']],['Live & events',['Live Studio']],['Creator Web3',['Web3 Studio','Payment Assets','Earnings']],['Professional account',['Professional Settings']]];
+ const groups=[['Creator workspace',['Creator Dashboard','Creator Studio','My Showcase','Media Manager','Exclusive Content']],['Audience',['My Plans','Subscribers','Benefits','Marketing']],['Professional services',['My Services','Availability','Presence','Manage Bookings']],['Live & events',['Live Studio']],['Creator Web3',['Web3 Studio','Payment Assets','Earnings']],['Professional account',['Professional Settings']]];
  const seen=new Set(groups.flatMap(([,tabs])=>tabs));
  const result=[groups[0],...MEMBER_GROUPS.filter(([g])=>g==='Social'||g==='Discover'),...groups.slice(1),...MEMBER_GROUPS.filter(([g])=>g==='Web3'||g==='Account')];
  const used=new Set(result.flatMap(([,tabs])=>tabs));
