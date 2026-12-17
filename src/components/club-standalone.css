@@ -553,3 +553,27 @@ html[data-sicrety-theme="dark"] body .club-workspace .m98-bottom button[aria-pre
 html[data-sicrety-theme="dark"] body .club-workspace :is(.m98-stats button strong,.m98-stats button b){color:#FF70A4!important}
 html[data-sicrety-theme="dark"] body .club-workspace :is(.m98-heading h2,.m98-profile h1,.m98-post h3){color:#FAFAFA!important}
 
+
+/* CLUB V004C4 — Smart story ring */
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile{position:relative;overflow:visible;align-items:start}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.ms-avatar-wrap{position:relative;z-index:3;align-self:start;flex:none!important;width:max-content;overflow:visible}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.ms-avatar-wrap>button.m101-avatar{display:grid;place-items:center;box-sizing:border-box;width:104px!important;height:104px!important;aspect-ratio:1;min-width:0;padding:0!important;border:3px solid var(--line,#A1A1AA)!important;border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 3px var(--panel,#18181B)!important}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.ms-avatar-wrap>button.m101-avatar[data-story-ring="unseen"]{border-color:#FB025A!important}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.ms-avatar-wrap>button.m101-avatar[data-story-ring="seen"]{border-color:#A1A1AA!important}
+html body .club-workspace .m98-main[data-club-view="profile"] .m101-avatar .m101-frame{width:100%;height:100%;border-radius:50%}
+html body .club-workspace .ms-story-row .ms-story-circle:not(.ms-create-circle){border-color:#FB025A!important}
+html body .club-workspace .ms-story-row .ms-story-circle.ms-story-seen:not(.ms-create-circle){border-color:#A1A1AA!important}
+html body .club-workspace .club-post-avatar[data-story-ring]{border:2px solid var(--line,#A1A1AA)!important;border-radius:50%;padding:0!important;overflow:hidden;flex-shrink:0}
+html body .club-workspace .club-post-avatar[data-story-ring="unseen"]{border-color:#FB025A!important}
+html body .club-workspace .club-post-avatar[data-story-ring="seen"]{border-color:#A1A1AA!important}
+@media(min-width:761px){
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile{padding:12px 12px 16px!important;gap:16px;min-height:88px}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.ms-avatar-wrap{margin-block-start:-54px;margin-inline-start:4px}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.m98-actions{align-self:center}
+}
+@media(max-width:760px){
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile{padding:0 4px 10px!important;gap:8px}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.ms-avatar-wrap{margin-block-start:-46px;margin-inline-start:12px}
+html body .club-workspace .m98-main[data-club-view="profile"] .m98-profile>.ms-avatar-wrap>button.m101-avatar{width:88px!important;height:88px!important}
+}
+
