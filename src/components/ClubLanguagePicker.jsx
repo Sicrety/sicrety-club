@@ -1,0 +1,20 @@
+import {useRef} from "react"; import {useLocale} from "../i18n/LocaleProvider"; import {LANGUAGES} from "../i18n/locale.mjs"; import "./club-language-picker.css";import f_us from "flag-icons/flags/4x3/us.svg";
+import f_br from "flag-icons/flags/4x3/br.svg";
+import f_es from "flag-icons/flags/4x3/es.svg";
+import f_de from "flag-icons/flags/4x3/de.svg";
+import f_it from "flag-icons/flags/4x3/it.svg";
+import f_fr from "flag-icons/flags/4x3/fr.svg";
+import f_ph from "flag-icons/flags/4x3/ph.svg";
+import f_nl from "flag-icons/flags/4x3/nl.svg";
+import f_jp from "flag-icons/flags/4x3/jp.svg";
+import f_pl from "flag-icons/flags/4x3/pl.svg";
+import f_ua from "flag-icons/flags/4x3/ua.svg";
+import f_ro from "flag-icons/flags/4x3/ro.svg";
+import f_th from "flag-icons/flags/4x3/th.svg";
+import f_kr from "flag-icons/flags/4x3/kr.svg";
+import f_ru from "flag-icons/flags/4x3/ru.svg";
+import f_cn from "flag-icons/flags/4x3/cn.svg";
+import f_in from "flag-icons/flags/4x3/in.svg";
+import f_eg from "flag-icons/flags/4x3/eg.svg";
+import f_tr from "flag-icons/flags/4x3/tr.svg";
+import f_vn from "flag-icons/flags/4x3/vn.svg";;const flags={us:f_us,br:f_br,es:f_es,de:f_de,it:f_it,fr:f_fr,ph:f_ph,nl:f_nl,jp:f_jp,pl:f_pl,ua:f_ua,ro:f_ro,th:f_th,kr:f_kr,ru:f_ru,cn:f_cn,in:f_in,eg:f_eg,tr:f_tr,vn:f_vn};function Flag({flag}){const code=Array.from(flag,c=>String.fromCharCode(c.codePointAt(0)-127397)).join("").toLowerCase();return <img src={flags[code]} alt="" className="club-language-flag"/>} export default function ClubLanguagePicker(){const {locale,setLocale,t}=useLocale();const dialog=useRef(null);const selected=LANGUAGES.find(([id])=>id===locale)||LANGUAGES[0];return <div className="club-language-picker"><button type="button" className="club-language-trigger" title={selected[1]} aria-label={t("Language")+": "+selected[1]} aria-haspopup="dialog" onClick={()=>{dialog.current.showModal();dialog.current.querySelector("[aria-pressed=true]")?.focus()}}><Flag flag={selected[2]}/></button><dialog ref={dialog} className="club-language-dialog" aria-label={t("Language")} onClick={e=>{if(e.target===e.currentTarget)dialog.current.close()}}><div className="club-language-panel"><div className="club-language-heading"><strong>{t("Language")}</strong><button type="button" aria-label={t("Close")} onClick={()=>dialog.current.close()}></button></div><div className="club-language-grid">{LANGUAGES.map(([id,label,flag])=><button type="button" key={id} title={label} aria-label={label} aria-pressed={locale===id} onClick={()=>{setLocale(id);dialog.current.close()}}><Flag flag={flag}/></button>)}</div></div></dialog></div>}
