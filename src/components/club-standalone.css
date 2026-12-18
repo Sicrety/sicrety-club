@@ -622,3 +622,58 @@ html body .club-standalone:not(.club-workspace) > .club-standalone-header {
   position:sticky!important; top:0!important; z-index:100!important;
 }
 html body .club-workspace .cweb3-hero small {color:#ffb0ce!important;opacity:1!important;}
+
+/* V005T — explicit viewport contract for shared workspaces. */
+html body .club-workspace .club-viewport-page {
+  padding-top:var(--club-fixed-header-height)!important;
+  box-sizing:border-box!important;
+  transform:none!important; translate:none!important; rotate:none!important; scale:none!important;
+  filter:none!important; backdrop-filter:none!important; perspective:none!important;
+  contain:none!important; content-visibility:visible!important; will-change:auto!important;
+  overflow:visible!important;
+}
+html body .app-shell:has(.club-viewport-page),
+html body .club-workspace:has(.club-viewport-page),
+html body .club-workspace .club-standalone-main:has(.club-viewport-page),
+html body .club-workspace .club-viewport-page > .ce-shell.member97.m98 {
+  transform:none!important; translate:none!important; rotate:none!important; scale:none!important;
+  filter:none!important; backdrop-filter:none!important; perspective:none!important;
+  contain:none!important; content-visibility:visible!important; will-change:auto!important;
+  overflow:visible!important;
+}
+html body .club-workspace .club-viewport-page .m98-top {
+  position:fixed!important; inset:0 0 auto 0!important;
+  height:var(--club-fixed-header-height)!important;
+  min-height:var(--club-fixed-header-height)!important;
+  max-height:var(--club-fixed-header-height)!important;
+  z-index:100!important;
+}
+html:has(.club-viewport-page) {scroll-padding-top:80px;}
+@media(max-width:760px){html:has(.club-viewport-page){scroll-padding-top:66px;}}
+
+html:has(body > .club-header-portal),body:has(> .club-header-portal){transform:none!important;translate:none!important;rotate:none!important;scale:none!important;filter:none!important;backdrop-filter:none!important;perspective:none!important;contain:none!important;container-type:normal!important;content-visibility:visible!important;will-change:auto!important;}
+
+/* V005T2 — retain the original header styling context at the viewport boundary. */
+html body > .club-header-portal,
+html body > .club-header-portal > .club-standalone-main,
+html body > .club-header-portal > .club-standalone-main > .m98 {
+ display:contents!important; transform:none!important; translate:none!important; rotate:none!important; scale:none!important;
+ filter:none!important; backdrop-filter:none!important; perspective:none!important; contain:none!important; container-type:normal!important;
+ content-visibility:visible!important; will-change:auto!important; overflow:visible!important;
+}
+html body > .club-header-portal .m98-top {position:fixed!important;inset:0 0 auto 0!important;width:auto!important;max-width:none!important;overflow:visible!important;box-sizing:border-box!important;}
+html body > .club-header-portal .m98-top > .pink-club-brand {display:flex!important;align-items:center;flex:0 1 auto;min-width:0;max-width:220px;overflow:hidden;}
+html body > .club-header-portal .m98-top .club-official-wordmark {display:block!important;width:auto!important;height:44px!important;max-width:100%!important;max-height:44px!important;object-fit:contain!important;flex:0 1 auto;}
+html body > .club-header-portal .m98-top .club-wordmark-dark {display:none!important;}
+html[data-sicrety-theme="dark"] body > .club-header-portal .m98-top .club-wordmark-light {display:none!important;}
+html[data-sicrety-theme="dark"] body > .club-header-portal .m98-top .club-wordmark-dark {display:block!important;}
+@media(min-width:761px){
+ html body > .club-header-portal .m98-top > button {min-height:42px;min-width:42px;justify-content:center;flex-shrink:0;}
+ html body > .club-header-portal .m98-top > button svg {width:20px;height:20px;flex:none;}
+ html body > .club-header-portal .m98-top > .club-head-post {white-space:nowrap;}
+ html body > .club-header-portal .m98-top > .m98-spacer {flex:1;min-width:0;}
+}
+@media(max-width:760px){
+ html body > .club-header-portal .m98-top > .pink-club-brand {flex:1 1 0!important;max-width:none;}
+ html body > .club-header-portal .m98-top .club-official-wordmark {height:auto!important;max-height:34px!important;max-width:100%!important;}
+}

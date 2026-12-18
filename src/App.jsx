@@ -23,6 +23,11 @@ function updateMeta(pathname) {
   set('link[rel="canonical"]', 'href', canonical)
 }
 
+// Workspace routes must not inherit the animated page containing block.
+function WorkspacePage({children}) {
+  return <div id="main-content" className="club-viewport-page" tabIndex={-1}>{children}</div>
+}
+
 function Page({ children }) {
   return <motion.div id="main-content" tabIndex={-1} initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.22, ease: [0.2, 0.7, 0.2, 1] }}>{children}</motion.div>
 }
@@ -40,7 +45,7 @@ export default function App(){
  const login=<Page><ClubLogin walletState={walletState} onConnect={()=>setWalletModalOpen(true)}/></Page>
  return <div className="app-shell"><ClubStandaloneShell><Suspense fallback={<PageLoader/>}><Routes>
  <Route path="/" element={login}/><Route path="/club/login" element={login}/><Route path="/club" element={<Page><SicretyClub/></Page>}/>
- <Route path="/club/member" element={<Page><ClubExperience role="member"/></Page>}/><Route path="/club/creator" element={<Page><ClubExperience role="creator"/></Page>}/><Route path="/club/business" element={<Page><ClubExperience role="business"/></Page>}/>
+ <Route path="/club/member" element={<WorkspacePage><ClubExperience role="member"/></WorkspacePage>}/><Route path="/club/creator" element={<WorkspacePage><ClubExperience role="creator"/></WorkspacePage>}/><Route path="/club/business" element={<WorkspacePage><ClubExperience role="business"/></WorkspacePage>}/>
  <Route path="*" element={<Page><main className="club-login"><h1>404</h1><Link to="/">Club Login</Link></main></Page>}/>
  </Routes></Suspense></ClubStandaloneShell><SicretyWalletPreview open={walletModalOpen} onClose={()=>setWalletModalOpen(false)}/></div>
 }

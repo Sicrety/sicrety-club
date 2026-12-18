@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import {CalendarDays,Music,Camera,Palette,Ticket,MapPin,Bookmark,Clock,Search} from 'lucide-react'
-import Nearby from './Nearby'
+import Nearby from './Nearby.jsx'
 import {nearbyCatalog} from './nearby.mjs'
 import './events-bookings.css'
 const EVENTS=[{id:'art',title:'Creative showcase',category:'Art',mode:'In person',city:'São Paulo',offset:3,icon:Palette,desc:'Explore a fictional exhibition of digital art and creative work.'},{id:'music',title:'Music night',category:'Music',mode:'In person',city:'São Paulo',offset:7,icon:Music,desc:'An illustrative evening of music and culture.'},{id:'photo',title:'Photography workshop',category:'Education',mode:'Online',city:'Online',offset:10,icon:Camera,desc:'A fictional workshop on portrait photography.'}]
