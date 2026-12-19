@@ -2,7 +2,7 @@ import {DAYS,normalizeZone} from './pro-availability.mjs';
 const clean=(v,n=120)=>String(v??'').trim().slice(0,n);
 const upsert=(rows,r)=>[...(rows||[]).filter(x=>x.id!==r.id),r];
 export const APPOINTMENT_STATES=['draft','scheduled-preview','completed-preview','cancelled'];
-export function saveCustomer(state,input){const id=clean(input.id),name=clean(input.name);if(!id||!name)throw Error('Enter a fictional customer name');return {...state,customers:upsert(state.customers,{id,name,active:input.active!==false})}}
+export function saveCustomer(state,input){const id=clean(input.id),name=clean(input.name);if(!id||!name)throw Error('Enter a fictional customer name');const preferredLocationId=clean(input.preferredLocationId),contact=clean(input.contact,180),notes=clean(input.notes,1000);if(preferredLocationId&&!state.locations?.some(x=>x.id===preferredLocationId))throw Error("Unknown location");return {...state,customers:upsert(state.customers,{id,name,active:input.active!==false,...(preferredLocationId?{preferredLocationId}:{}),...(contact?{contact}:{}),...(notes?{notes}:{})})}}
 export function removeCustomer(state,id){if(state.appointments?.some(a=>a.customerId===id))throw Error('Customer has appointment history');return {...state,customers:(state.customers||[]).filter(x=>x.id!==id)}}
 function dateParts(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Choose a date');const d=new Date(date+'T00:00:00Z');if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date)throw Error('Invalid date');return DAYS[(d.getUTCDay()+6)%7]}
 const mins=t=>{if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t))throw Error('Choose a valid time');return Number(t.slice(0,2))*60+Number(t.slice(3))};

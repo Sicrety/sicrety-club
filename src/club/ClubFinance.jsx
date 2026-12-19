@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {paymentOptions,formatUnits} from './club-economy.mjs';
 import {FINANCE_KINDS,saveFinance,financeSummary,removeFinance} from './club-finance.mjs';
 import CreatorFinance from './CreatorFinance';
-export default function ClubFinance(props){return props.role==='creator'?<CreatorFinance {...props}/>:<LegacyFinance {...props}/>;}
+export default function ClubFinance(props){return ['creator','business'].includes(props.role)?<CreatorFinance {...props}/>:<LegacyFinance {...props}/>;}
 function LegacyFinance({state,onChange,role}){
  const [draft,D]=useState(null),[month,M]=useState(''),[busy,B]=useState(false),[notice,N]=useState('');
  const apply=async fn=>{if(busy)return false;B(true);try{await onChange(fn(state));N('Saved locally — simulation only.');return true}catch(e){N(e.message);return false}finally{B(false)}};
